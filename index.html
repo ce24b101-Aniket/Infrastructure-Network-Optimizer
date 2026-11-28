@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b1a"><meta name="description" content="Plan resilient, cost-aware infrastructure networks with Gridline.">
+  <title>Gridline | Network planning</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">G</span><span>gridline<span class="brand-sub">NETWORK PLANNING</span></span></a>
+    <div class="top-meta"><span class="save-state"><i></i><span id="saveState">Saved on this device</span></span><button class="button button-dark" id="exportButton">Export plan</button></div>
+  </header>
+  <main class="layout">
+    <section class="welcome"><div><div class="kicker">INFRASTRUCTURE DESIGN WORKSPACE <b> / </b> EARLY-STAGE PLANNING</div><h1>Connect the network.<br><span>Understand the trade-offs.</span></h1><p>Sketch candidate links, compare minimum-cost network plans, and check how much the design depends on individual connections.</p></div><div class="scope"><span class="scope-icon">↗</span><span><b>Decision support</b><small>Not a construction estimate</small></span></div></section>
+    <div class="grid">
+      <aside class="card editor">
+        <div class="section-title"><div><div class="section-kicker">01 <span>· INPUTS</span></div><h2>Network definition</h2></div><button class="quiet" id="newPlanButton">New plan</button></div>
+        <label class="label" for="scenario">LOAD A STARTING NETWORK</label><select id="scenario" class="control"><option value="town">Greenfield water scheme</option><option value="regional">Regional utility backbone</option><option value="empty">Start from scratch</option></select>
+        <div class="input-pair"><label><span class="label">SITES</span><input id="siteCount" class="control" type="number" min="2" max="60" value="8"></label><label><span class="label">COST UNIT</span><input id="unit" class="control" value="₹ lakh" maxlength="14"></label></div>
+        <div class="sites-box"><div class="subhead"><h3>Sites</h3><span class="micro" id="siteSummary"></span></div><div id="siteEditor" class="site-editor"></div></div>
+        <div class="links-head"><div><h3>Candidate connections</h3><span class="micro" id="linkSummary"></span></div><button class="quiet" id="addLinkButton">＋ Add link</button></div>
+        <div class="link-columns"><span>FROM</span><span>TO</span><span>EST. COST</span><span></span></div><div id="linkEditor" class="link-editor"></div>
+        <div class="editor-bottom"><button class="button button-primary" id="solveButton">Find the least-cost plan <span>→</span></button><p>Use one consistent cost unit for every candidate connection.</p></div>
+      </aside>
+      <section class="analysis">
+        <article class="card map-card"><div class="section-title map-title"><div><div class="section-kicker">02 <span>· NETWORK MODEL</span></div><h2>Candidate connections</h2></div><div class="legend"><span><i class="line selected-line"></i>Recommended</span><span><i class="line"></i>Candidate</span><span><i class="dot"></i>Site</span></div></div><div class="map-frame"><svg id="map" viewBox="0 0 720 340" role="img" aria-label="Diagram of candidate network connections"></svg><div class="map-foot"><span id="mapMessage">Run an optimization to show the recommended connections.</span><span>DRAG NODES TO ARRANGE</span></div></div></article>
+        <div class="insights">
+          <article class="card plan-card"><div class="section-title"><div><div class="section-kicker">03 <span>· COST PLAN</span></div><h2>Optimization result</h2></div><span class="pill" id="planStatus">NOT RUN</span></div><div id="planResult" class="placeholder"><span class="placeholder-symbol">⌁</span><b>Build a first plan</b><span>Run the optimizer to see cost, coverage and algorithm agreement.</span></div></article>
+          <article class="card resilience-card"><div class="section-title"><div><div class="section-kicker">04 <span>· ROBUSTNESS</span></div><h2>Single-link resilience</h2></div></div><div id="resilienceResult" class="placeholder short"><span>Run the optimizer to inspect critical connections.</span></div></article>
+        </div>
+        <article class="card method-card"><div class="section-title"><div><div class="section-kicker">05 <span>· METHOD CHECK</span></div><h2>Two ways to find the network</h2></div><span class="micro">Both algorithms should return the same minimum cost</span></div><div id="methodResult" class="method-result"><span class="micro">Kruskal and Prim comparisons appear after optimization.</span></div></article>
+      </section>
+    </div>
+    <footer><span>GRIDLINE <span class="footer-dim">· Graph-based infrastructure planning</span></span><span>Validate feasibility and cost with field data and engineering review.</span></footer>
+  </main><div id="notice" class="notice" role="status" aria-live="polite"></div><script src="app.js"></script>
+</body></html>
