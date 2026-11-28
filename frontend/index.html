@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <meta name="description" content="A practical worksheet for comparing low-cost infrastructure connections.">
+  <title>Network Cost Worksheet</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#" aria-label="Network Cost Worksheet home"><span class="wordmark-symbol">N</span><span>NETWORK COST WORKSHEET</span></a>
+    <div class="masthead-right"><span class="saved"><i></i><span id="saveState">Saved in this browser</span></span><button class="button button-outline" id="exportButton">Print / export</button></div>
+  </header>
+
+  <main class="page">
+    <div class="sheet-meta"><span>INFRASTRUCTURE PLANNING · WATER SUPPLY</span><span>CONCEPT STUDY / EDITABLE</span></div>
+    <section class="intro">
+      <div><h1>Water network<br>cost worksheet</h1><p class="deck">List the sites to be served and the links that could be built. The worksheet selects a least-cost set of links and checks whether every site is connected.</p></div>
+      <aside class="margin-note"><span class="note-mark">NOTE</span><p>This is a first-pass comparison. A low-cost route still needs a site survey, capacity check and engineering review.</p></aside>
+    </section>
+
+    <div class="work-area">
+      <aside class="inputs">
+        <div class="section-heading"><span class="section-number">01</span><h2>Enter the network</h2></div>
+        <p class="instruction">Start with an example or enter a small network of your own.</p>
+        <label class="field-label" for="scenario">EXAMPLE NETWORK</label>
+        <select id="scenario" class="field-control"><option value="town">Hill settlement water extension</option><option value="regional">Regional utility connections</option><option value="empty">Blank worksheet</option></select>
+
+        <div class="compact-fields">
+          <label><span class="field-label">NUMBER OF SITES</span><input id="siteCount" class="field-control" type="number" min="2" max="60" value="8"></label>
+          <label><span class="field-label">COST UNIT</span><input id="unit" class="field-control" value="₹ lakh" maxlength="14"></label>
+        </div>
+
+        <div class="list-heading"><h3>Sites to connect</h3><span id="siteSummary" class="count-note"></span></div>
+        <p class="small-help">Replace the sample names with local names.</p>
+        <div id="siteEditor" class="site-editor"></div>
+
+        <div class="list-heading link-heading"><div><h3>Possible links</h3><span id="linkSummary" class="count-note"></span></div><button class="link-button" id="addLinkButton">Add a row +</button></div>
+        <p class="small-help">Enter a cost for each route you could build.</p>
+        <div class="link-columns"><span>FROM SITE</span><span>TO SITE</span><span>COST</span><span></span></div>
+        <div id="linkEditor" class="link-editor"></div>
+
+        <div class="input-actions"><button class="button button-calculate" id="solveButton">Calculate least-cost links <span>→</span></button><button class="text-action" id="newPlanButton">Clear and start a blank worksheet</button></div>
+      </aside>
+
+      <section class="results">
+        <article class="drawing-section">
+          <div class="section-heading"><span class="section-number">02</span><div><h2>Route sketch</h2><p class="section-caption">A simple diagram of the links entered at left.</p></div></div>
+          <div class="map-frame"><svg id="map" viewBox="0 0 720 340" role="img" aria-label="Diagram of entered candidate connections"></svg><div class="map-footer"><span id="mapMessage">Calculate the network to mark the selected links.</span><span>DRAG SITE MARKERS TO ARRANGE</span></div></div>
+          <div class="map-legend"><span><i class="key-line key-selected"></i>Selected for plan</span><span><i class="key-line"></i>Other possible link</span><span><i class="key-node"></i>Site</span></div>
+        </article>
+
+        <div class="summary-columns">
+          <article class="summary-section">
+            <div class="section-heading"><span class="section-number">03</span><div><h2>Cost summary</h2><span id="planStatus" class="status-text">WAITING FOR CALCULATION</span></div></div>
+            <div id="planResult" class="placeholder"><b>No links selected yet.</b><span>Calculate the worksheet to see the lowest-cost connection plan.</span></div>
+          </article>
+          <article class="summary-section resilience-section">
+            <div class="section-heading"><span class="section-number">04</span><div><h2>Check the network</h2><p class="section-caption">What happens if a selected link is unavailable?</p></div></div>
+            <div id="resilienceResult" class="placeholder">Run a calculation to check site coverage and critical links.</div>
+          </article>
+        </div>
+
+        <article class="method-section">
+          <div class="section-heading"><span class="section-number">05</span><div><h2>Calculation check</h2><p class="section-caption">Two standard methods are run independently. Their totals should agree.</p></div></div>
+          <div id="methodResult" class="method-result"><span class="placeholder">Kruskal and Prim totals will appear here.</span></div>
+        </article>
+      </section>
+    </div>
+    <footer><span>NETWORK COST WORKSHEET <span>· A graph-algorithm learning project</span></span><span>Estimated costs and route feasibility must be checked on site.</span></footer>
+  </main>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
